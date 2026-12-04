@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс «Пушкинский музей» — кому, что и когда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14171d; --body:#353a45; --mute:#6b7280; --faint:#9aa1ad; --line:#e2e5ea; --panel:#f4f5f7; --paper:#fff; --bg:#eceef2;
+  --va:#1f9d63; --va2:#e2f3ea; --sva:#3b6fd8; --sva2:#e5ecfb; --nva:#e0702a; --nva2:#fcebdc; --free:#c9ced6;
+  --acc:#1e3a8a; --acc2:#e8edf9; --warn:#b45309;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--body);font:15px/1.5 'Onest','Helvetica Neue',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{min-height:100vh}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);font-size:14px;line-height:1.2}
+.brand span{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--body);font-size:14px;padding:6px 12px;border-radius:8px}
+.tabs a:hover{background:var(--panel)}
+.tabs a.on{background:var(--ink);color:#fff}
+.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 64px}
+.sheet{background:var(--paper);border-radius:14px;padding:32px 36px;box-shadow:0 1px 2px rgba(20,23,29,.06);margin-bottom:22px}
+h1{font-size:34px;line-height:1.12;color:var(--ink);letter-spacing:-.015em;font-weight:700;max-width:900px}
+h2{font-size:22px;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px;font-weight:700}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;margin-right:10px;vertical-align:3px}
+h3{font-size:16px;color:var(--ink);margin:18px 0 8px;font-weight:600}
+p{margin:0 0 10px;max-width:78ch}
+.lead{font-size:17px;color:var(--body);max-width:72ch;margin-top:12px}
+.sub{color:var(--mute);font-size:14px}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px;max-width:100ch}
+.num{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink);background:var(--panel);padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:bottom}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:700;color:var(--ink);background:#fafbfc}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px;white-space:nowrap;letter-spacing:.02em}
+.tag.VA{background:var(--va2);color:#11704a}
+.tag.SVA{background:var(--sva2);color:#2552b0}
+.tag.NVA{background:var(--nva2);color:#a24a14}
+.tag.FREE{background:#eef0f3;color:#5b6270}
+.w{display:inline-block;font-size:12px;color:var(--body);background:var(--panel);border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--body);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v s{color:var(--faint);text-decoration:none;font-weight:500}
+.kpi .d{font-size:13px;color:#11704a;margin-top:2px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--panel);border-radius:12px;padding:16px 18px}
+.thumb{width:150px;border-radius:6px;display:block}
+.svgbox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.svgbox svg{display:block;width:100%;height:auto;min-width:880px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .08s}
+#tip b{display:block;font-size:13px}
+[data-tip]{cursor:default}
+.foot{font-size:12.5px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.sheet{padding:22px 18px}h1{font-size:26px}}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2>*{min-width:0}
+@media (max-width:700px){
+ .wrap{padding:12px 10px 40px}.sheet{padding:18px 14px;border-radius:10px}
+ .top{position:static}.top .in{padding:8px 12px;gap:8px}.tabs a{padding:5px 8px;font-size:13px}
+ h1{font-size:23px}h2{font-size:19px}.lead{font-size:15.5px}
+ .grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .thumb{width:96px}.svgbox svg{min-width:760px}
+ .sheet:has(.lanes){overflow-x:auto}.lanes{min-width:760px}
+ .syms{grid-template-columns:1fr!important}.req a{font-size:14px}
+ .hero-row{grid-template-columns:1fr}
+}
+@media print{
+  html{background:#fff;font-size:12px}
+  .top{display:none}
+  .wrap{padding:0;max-width:none}
+  .sheet{box-shadow:none;border-radius:0;padding:0 0 10mm;margin:0;break-inside:auto}
+  .pb{break-before:page}
+  .svgbox{border:none;overflow:visible}
+  .svgbox svg{width:100%;height:auto}
+}
+
+@page{size:A4 portrait;margin:10mm}
+
+.req{display:grid;gap:8px;margin-top:18px;max-width:900px}
+.req a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:10px;padding:10px 14px;font-weight:600}
+.req a:hover{background:var(--acc2)}
+.req b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;flex:none}
+table.card td.k{width:120px;font-weight:600;color:var(--ink)}
+ul.m{padding-left:18px;display:grid;gap:6px;max-width:90ch}
+.steps .thumb{width:110px}.steps td{font-size:13.5px}
+
+ul{padding-left:18px} li{margin-bottom:5px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:14px}
+.chain a{flex:1 1 170px;text-decoration:none;color:var(--body);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13.5px;border:1.5px solid transparent}
+.chain a:hover{border-color:var(--acc)} .chain a b{display:block;color:var(--ink);margin-bottom:2px}
+.chain a.me{background:var(--ink);color:#fff}.chain a.me b{color:#fff}
+.bar{display:flex;gap:3px;margin-top:14px;height:92px}
+.seg{border:0;font:inherit;cursor:pointer;border-radius:8px;padding:6px 4px;color:#fff;background:#aab0ba;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:34px;transition:background .25s,transform .15s;overflow:hidden}
+.seg b{font-size:20px;line-height:1} .seg span{font-size:11.5px;line-height:1.15;text-align:center;margin-top:4px}
+.seg.on{background:var(--va)} .seg.sel{outline:3px solid var(--ink);outline-offset:2px;transform:translateY(-3px)}
+.seg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.groups{display:flex;gap:3px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.groups div{text-align:center;border-top:2px solid var(--line);padding-top:3px}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:18px}
+.slider input{width:100%;accent-color:var(--va)}
+.slider output{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.cover{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.cover div{flex:1 1 200px;background:var(--panel);border-radius:10px;padding:12px 14px}
+.cover b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+@media (max-width:900px){.detail{grid-template-columns:1fr}.seg span{display:none}.bar{height:64px}.groups{display:none}}
+.detail>div{background:var(--panel);border-radius:10px;padding:14px 16px}
+.detail h3{margin-top:0}
+.step{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.state{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.state.y{background:var(--va2);color:#0f6b41}.state.n{background:var(--nva2);color:#9a4a12}
+.base{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.base span{background:var(--panel);border-radius:8px;padding:6px 10px;font-size:13.5px;border-left:4px solid #aab0ba}
+.base span.on{border-left-color:var(--va);background:var(--va2)}
+</style><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><div class="in"><div class="brand">Кейс «Пушкинский музей»<span>Семинар 3 · анализ коренных причин</span></div>
+<nav class="tabs" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="https://katyhagamk-lab.github.io/pushkin-3d/">Решение в 3D</a><a href="segmenty.html" class="on">Кому, что и когда</a><a href="reshenie.html">Все 8 пунктов</a></nav></div></div>
+<div class="wrap">
+<section class="sheet">
+<h1>Кому, что и когда предлагает музей</h1>
+<p class="lead">Коренная причина из нашего решения: цифровые продукты музея не привязаны к сегменту аудитории и модели дохода. Эта страница показывает, как выглядит такая привязка: для каждой группы аудитории из кейса — её барьер, наше мероприятие, способ заработка и месяц запуска.</p>
+<h3>Как интерактив связан с решением</h3>
+<div class="chain">
+<a href="reshenie.html#p4"><b>Пункт 4. Проблема</b>7 млн онлайн-посетителей, но нет дохода</a>
+<a href="reshenie.html#p5"><b>Пункт 5. Коренная причина</b>Нет цепочки «сегмент → ценность → доход»</a>
+<a class="me" href="#map"><b>Эта страница</b>Цепочка, собранная для каждого сегмента</a>
+<a href="reshenie.html#p7"><b>Пункт 7. Мероприятия</b>Отсюда взято, что предлагаем</a>
+<a href="reshenie.html#p8"><b>Пункт 8. График</b>Отсюда взято, когда запускаем</a>
+</div>
+</section>
+
+<section class="sheet" id="map">
+<h2>Аудитория музея: семь групп</h2>
+<p>Ширина блока — доля группы. Нажмите на группу, чтобы увидеть её портрет и наше предложение. Двигайте ползунок времени: зелёным загораются группы, для которых план уже запустил продукт.</p>
+<div class="bar" id="bar" role="group" aria-label="Сегменты аудитории"></div>
+<div class="groups" id="groups"></div>
+<div class="slider"><label for="month"><b>Месяц плана</b></label><input id="month" type="range" min="0" max="12" step="1" value="0"><output id="mOut"></output></div>
+<div class="base" id="base"></div>
+<div class="cover">
+<div><b id="cPct">0%</b>аудитории получили адресное предложение</div>
+<div><b id="cCnt">0 из 7</b>групп охвачено планом</div>
+<div><b id="cNow">—</b>что происходит в этом месяце</div>
+</div>
+</section>
+
+<section class="sheet" aria-live="polite">
+<h2 id="dTitle"></h2>
+<p id="dState"></p>
+<div class="detail">
+<div><span class="step">1. Сегмент и барьер</span><h3 id="dWho"></h3><p id="dFreq"></p><p><b>Барьеры:</b> <span id="dBar"></span></p><p class="note">Источник: таблица 3 кейса.</p></div>
+<div><span class="step">2. Что предлагаем</span><h3 id="dM"></h3><p id="dWhy"></p><p class="note" id="dNum"></p></div>
+<div><span class="step">3. Как зарабатываем и когда</span><h3 id="dInc"></h3><p id="dStart"></p><p class="note">Срок — из графика в пункте 8 решения.</p></div>
+</div>
+</section>
+
+<section class="sheet">
+<h2>Что из этого видно</h2>
+<ul>
+<li>До запуска плана (месяц 0) ни одна группа не получает адресного предложения: все видят один и тот же бесплатный виртуальный музей. Это и есть коренная причина.</li>
+<li>Первые три месяца идут на основу: аудит, данные об аудитории, карточка продукта. Без неё музей не знает, к какой группе относится онлайн-посетитель.</li>
+<li>К четвёртому месяцу предложение получают пять групп, к восьмому — шесть.</li>
+<li>Группа «никогда не ходили» (6%) в первый год остаётся без предложения. Мероприятие для неё сложное и с низким эффектом, поэтому оно отложено.</li>
+</ul>
+<p class="note">Доли групп и барьеры взяты из таблицы 3 кейса; в источнике доли семи групп в сумме дают 97%. Привязка мероприятий к группам и месяцы запуска — наше решение, в кейсе их нет. «Охвачено» означает, что для группы запущен продукт, а не что она уже платит: результат покажет замер пилотов на седьмом месяце.</p>
+<div class="sign" style="margin-top:14px;padding-top:12px"><b>Декларация об использовании ИИ.</b> Решение кейса, тексты и код сайта подготовлены ИИ-ассистентом Claude (Anthropic) по тексту кейса и материалам курса «Операционный менеджмент и управление процессами» по просьбе команды. Команда материалы читала и отвечает за их содержание.</div>
+</section>
+</div>
+<script>
+const SEG=[{"n": "Ядро", "g": "Вовлечённые", "p": 6, "who": "Женщины 71% · высшее образование 92% · старше 50 лет 40%", "freq": "Ходят раз в месяц и чаще (45%)", "bar": "«Дорого» 38% · «На целый день» 17%", "m": "«Друзья музея онлайн»: подписка и небольшие пожертвования", "num": 5, "inc": "Подписка, пожертвования", "why": "Самые преданные. Они уже ходят часто; им можно предложить поддержать музей и получить доступ без поездки на целый день.", "start": 4}, {"n": "Остальные вовлечённые", "g": "Вовлечённые", "p": 18, "who": "Женщины 62% · высшее 84% · 31–50 лет 47%", "freq": "Ходят раз в 2–3 месяца (66%)", "bar": "«Дорого» 51% — самый высокий показатель среди всех групп", "m": "Платные живые онлайн-экскурсии с гидом: дешевле визита, но с тем, чего нет в бесплатном туре", "num": 4, "inc": "Билет на онлайн-экскурсию", "why": "Главный барьер — цена. Онлайн-формат позволяет дать продукт дешевле билета в залы.", "start": 3}, {"n": "Умеренно вовлечённые", "g": "Активные", "p": 19, "who": "Женщины 60% · высшее 83% · 31–50 лет 51%", "freq": "Ходят раз в полгода (67%)", "bar": "«Дорого» 48%", "m": "Связка «онлайн → музей»: после виртуального тура билет в залы со скидкой", "num": 6, "inc": "Билет в музей", "why": "Ходят редко, но ходят. Виртуальный тур становится поводом прийти ещё раз.", "start": 4}, {"n": "Пассивные: ходили за год", "g": "Пассивные", "p": 6, "who": "Женщины 56% · высшее 83% · 31–50 лет 62%", "freq": "Ходят раз в 2–3 года (56%)", "bar": "«Дорого» 48% · «Нет привычки» 33%", "m": "Онлайн-курсы и абонементы «Пушкинский.Youth»: регулярные занятия вместо разового визита", "num": 4, "inc": "Абонемент на курс", "why": "Барьер — нет привычки. Курс из нескольких занятий эту привычку создаёт.", "start": 3}, {"n": "Пассивные: не ходили за год", "g": "Пассивные", "p": 16, "who": "Мужчины 54% · высшее 82% · 31–50 лет 48%", "freq": "Были 1,5–2 года назад или всегда ходили редко (27%)", "bar": "«Дорого» 35% · «Тяжело» 20%", "m": "Бесплатный базовый виртуальный музей и живые онлайн-экскурсии: не нужно ехать", "num": 4, "inc": "Сначала бесплатно, затем билет на онлайн-экскурсию", "why": "Барьер — тяжело добираться и ходить. Онлайн снимает его полностью.", "start": 3}, {"n": "Ходили когда-либо", "g": "Крайне не вовлечённые", "p": 26, "who": "Мужчины 57% · высшее 62% · 31–50 лет 48%", "freq": "Были 3 года назад или всегда ходили редко (63%)", "bar": "«Дорого» 35% · «Скучно / Зачем?» 33% · «Нет привычки» 31%", "m": "Короткие видео в соцсетях как первый контакт, дальше связка «онлайн → музей»", "num": 9, "inc": "Бесплатный вход в воронку, затем билет", "why": "Самая большая группа. Им скучно, поэтому платный продукт сразу не сработает: сначала нужен повод заинтересоваться.", "start": 8}, {"n": "Никогда не ходили", "g": "Крайне не вовлечённые", "p": 6, "who": "Мужчины 70% · среднее специальное 38% · до 40 лет 48%", "freq": "Не были ни разу", "bar": "«Дорого» 32% · «Могу и без музея» 28%", "m": "Музей как место действия в видеоигре", "num": 10, "inc": "Лицензия на использование цифрового двойника", "why": "В матрице это мероприятие стоит в квадранте «сложно, низкий эффект» и отложено. В плане первого года эта группа остаётся без предложения, и мы это показываем открыто.", "start": 99}];
+const BASE=[['Аудит продуктов и затрат',1],['Данные об аудитории',1],['Регламент и карточка продукта',2],['Показатели по доходу',3]];
+const NOW=['План ещё не запущен','Аудит, сбор данных об аудитории','Регламент и карточка продукта','Старт пилота: онлайн-экскурсии и курсы','Старт пилотов: «Друзья музея», онлайн → музей','Пилоты идут','Пилоты идут','Замер пилотов и решение по каждому','Расширение успешных, короткие видео','Расширение','Расширение','Расширение','Годовой пересмотр портфеля'];
+const $=id=>document.getElementById(id);
+let sel=1, month=0;
+const bar=$('bar');
+SEG.forEach((s,i)=>{const b=document.createElement('button');b.className='seg';b.style.flex=s.p+' 1 0';b.id='s'+i;b.innerHTML='<b>'+s.p+'%</b><span>'+s.n+'</span>';b.setAttribute('aria-label',s.n+', '+s.p+'% аудитории');b.addEventListener('click',()=>{sel=i;draw();});bar.appendChild(b);});
+const G=[['Вовлечённые 27%',24],['Умеренно вовлечённые 19%',19],['Пассивные 22%',22],['Крайне не вовлечённые 32%',32]];
+$('groups').innerHTML=G.map(g=>'<div style="flex:'+g[1]+' 1 0">'+g[0]+'</div>').join('');
+function draw(){
+  let pct=0,cnt=0;
+  SEG.forEach((s,i)=>{const on=month>=s.start;const b=$('s'+i);b.classList.toggle('on',on);b.classList.toggle('sel',i===sel);b.setAttribute('aria-pressed',String(i===sel));if(on){pct+=s.p;cnt++;}});
+  $('mOut').textContent=month===0?'до плана':'месяц '+month;
+  $('cPct').textContent=pct+'%';$('cCnt').textContent=cnt+' из 7';$('cNow').textContent=NOW[month];
+  $('cNow').style.fontSize='16px';
+  $('base').innerHTML=BASE.map(b=>'<span class="'+(month>=b[1]?'on':'')+'">'+(month>=b[1]?'✓ ':'')+b[0]+'</span>').join('');
+  const s=SEG[sel],on=month>=s.start;
+  $('dTitle').textContent=s.n+' · '+s.p+'% аудитории ('+s.g.toLowerCase()+')';
+  $('dState').innerHTML=s.start>12?'<span class="state n">В плане первого года предложения нет</span>':on?'<span class="state y">Продукт запущен с месяца '+s.start+'</span>':'<span class="state n">Пока без адресного предложения · запуск в месяце '+s.start+'</span>';
+  $('dWho').textContent=s.who;$('dFreq').textContent=s.freq;$('dBar').textContent=s.bar;
+  $('dM').textContent=s.m;$('dWhy').textContent=s.why;$('dNum').textContent='Мероприятие № '+s.num+' из пункта 7 решения.';
+  $('dInc').textContent=s.inc;$('dStart').textContent=s.start>12?'Отложено: квадрант «сложно, низкий эффект» в матрице.':'Запуск: месяц '+s.start+' графика.';
+}
+$('month').addEventListener('input',e=>{month=Number(e.target.value);draw();});
+draw();
+</script></body></html>

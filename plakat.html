@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс «Пушкинский музей» — плакат</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14171d; --body:#353a45; --mute:#6b7280; --faint:#9aa1ad; --line:#e2e5ea; --panel:#f4f5f7; --paper:#fff; --bg:#eceef2;
+  --va:#1f9d63; --va2:#e2f3ea; --sva:#3b6fd8; --sva2:#e5ecfb; --nva:#e0702a; --nva2:#fcebdc; --free:#c9ced6;
+  --acc:#1e3a8a; --acc2:#e8edf9; --warn:#b45309;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--body);font:15px/1.5 'Onest','Helvetica Neue',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{min-height:100vh}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);font-size:14px;line-height:1.2}
+.brand span{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--body);font-size:14px;padding:6px 12px;border-radius:8px}
+.tabs a:hover{background:var(--panel)}
+.tabs a.on{background:var(--ink);color:#fff}
+.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 64px}
+.sheet{background:var(--paper);border-radius:14px;padding:32px 36px;box-shadow:0 1px 2px rgba(20,23,29,.06);margin-bottom:22px}
+h1{font-size:34px;line-height:1.12;color:var(--ink);letter-spacing:-.015em;font-weight:700;max-width:900px}
+h2{font-size:22px;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px;font-weight:700}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;margin-right:10px;vertical-align:3px}
+h3{font-size:16px;color:var(--ink);margin:18px 0 8px;font-weight:600}
+p{margin:0 0 10px;max-width:78ch}
+.lead{font-size:17px;color:var(--body);max-width:72ch;margin-top:12px}
+.sub{color:var(--mute);font-size:14px}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px;max-width:100ch}
+.num{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink);background:var(--panel);padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:bottom}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:700;color:var(--ink);background:#fafbfc}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px;white-space:nowrap;letter-spacing:.02em}
+.tag.VA{background:var(--va2);color:#11704a}
+.tag.SVA{background:var(--sva2);color:#2552b0}
+.tag.NVA{background:var(--nva2);color:#a24a14}
+.tag.FREE{background:#eef0f3;color:#5b6270}
+.w{display:inline-block;font-size:12px;color:var(--body);background:var(--panel);border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--body);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v s{color:var(--faint);text-decoration:none;font-weight:500}
+.kpi .d{font-size:13px;color:#11704a;margin-top:2px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--panel);border-radius:12px;padding:16px 18px}
+.thumb{width:150px;border-radius:6px;display:block}
+.svgbox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.svgbox svg{display:block;width:100%;height:auto;min-width:880px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .08s}
+#tip b{display:block;font-size:13px}
+[data-tip]{cursor:default}
+.foot{font-size:12.5px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.sheet{padding:22px 18px}h1{font-size:26px}}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2>*{min-width:0}
+@media (max-width:700px){
+ .wrap{padding:12px 10px 40px}.sheet{padding:18px 14px;border-radius:10px}
+ .top{position:static}.top .in{padding:8px 12px;gap:8px}.tabs a{padding:5px 8px;font-size:13px}
+ h1{font-size:23px}h2{font-size:19px}.lead{font-size:15.5px}
+ .grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .thumb{width:96px}.svgbox svg{min-width:760px}
+ .sheet:has(.lanes){overflow-x:auto}.lanes{min-width:760px}
+ .syms{grid-template-columns:1fr!important}.req a{font-size:14px}
+ .hero-row{grid-template-columns:1fr}
+}
+@media print{
+  html{background:#fff;font-size:12px}
+  .top{display:none}
+  .wrap{padding:0;max-width:none}
+  .sheet{box-shadow:none;border-radius:0;padding:0 0 10mm;margin:0;break-inside:auto}
+  .pb{break-before:page}
+  .svgbox{border:none;overflow:visible}
+  .svgbox svg{width:100%;height:auto}
+}
+
+@page{size:A4 portrait;margin:10mm}
+
+.req{display:grid;gap:8px;margin-top:18px;max-width:900px}
+.req a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:10px;padding:10px 14px;font-weight:600}
+.req a:hover{background:var(--acc2)}
+.req b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;flex:none}
+table.card td.k{width:120px;font-weight:600;color:var(--ink)}
+ul.m{padding-left:18px;display:grid;gap:6px;max-width:90ch}
+.steps .thumb{width:110px}.steps td{font-size:13.5px}
+
+ul{padding-left:16px} li{margin-bottom:3px}
+.poster{background:#fff;border:2px solid var(--ink);border-radius:6px;aspect-ratio:841/594;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:7% 30% 29% 27% 7%;gap:0;min-width:1180px;font-size:11.5px;line-height:1.32}
+.poster>div{border:1px dashed #9aa1ad;padding:7px 9px;overflow:hidden;position:relative}
+.poster h4{font-size:12.5px;color:var(--ink);margin-bottom:3px}
+.poster h4 b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;margin-right:5px}
+.poster .size{position:absolute;right:6px;top:5px;font-size:10px;color:var(--mute);background:#fff;padding:0 3px}
+.ttl{grid-column:1/13;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel)}
+.ttl strong{font-size:17px;color:var(--ink);line-height:1.15}
+.prob{background:#fff7d6}
+.prob p{font-size:13px;font-weight:600;color:var(--ink);max-width:none}
+.root{background:var(--ink);color:#fff;border-radius:5px;padding:4px 7px;margin-top:4px;font-weight:600}
+.why5 div{border-left:3px solid var(--acc);padding-left:6px;margin-bottom:3px}
+.mx2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:62%}
+.mx2 div{border-radius:4px;padding:3px 6px;font-size:10.5px}
+.q1{background:var(--sva2)}.q2{background:var(--va2)}.q3{background:var(--nva2)}.q4{background:var(--panel)}
+.gt{display:grid;grid-template-columns:38% repeat(12,1fr);gap:2px 1px;font-size:10px;align-items:center}
+.gt i{display:block;height:9px;border-radius:3px}
+.gt span{text-align:center;color:var(--mute)}
+.flowm{display:flex;gap:3px;margin:3px 0 5px}
+.flowm div{flex:1;background:var(--panel);border-radius:4px;padding:2px 3px;text-align:center;font-size:10px}
+.scroll{overflow-x:auto}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:900px){.cols2{grid-template-columns:1fr}}
+.foot{grid-column:1/13;display:flex;gap:14px;align-items:center;background:var(--panel)}
+</style><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><div class="in"><div class="brand">Кейс «Пушкинский музей»<span>Плакат: что куда расположить</span></div>
+<nav class="tabs"><a href="index.html">Главная</a><a href="https://katyhagamk-lab.github.io/pushkin-3d/">Решение в 3D</a><a href="segmenty.html">Кому, что и когда</a><a href="reshenie.html">Все 8 пунктов</a><a class="on" href="plakat.html">Плакат</a></nav></div></div>
+<div class="wrap">
+<section class="sheet">
+<h1>Плакат по кейсу: раскладка</h1>
+<p class="lead">Лист А1 горизонтально (84 × 59 см). Восемь блоков идут по порядку задания слева направо и сверху вниз. В каждом блоке ниже написан текст, который переносится на плакат почти дословно: он уже сокращён до размера, читаемого с двух метров. Размеры блоков подписаны в углу.</p>
+</section>
+
+<section class="sheet"><div class="scroll"><div class="poster">
+<div class="ttl"><strong>Процесс планирования цифровизации Пушкинского музея</strong><span>Команда № … · фамилии · дата<br><span class="sub">высота полосы 5 см</span></span></div>
+
+<div style="grid-column:1/4"><span class="size">20 × 16 см</span><h4><b>1</b>Процессы и ценность</h4>
+<b>Основные:</b> выставки · экскурсии (в залах и виртуальные) · программы для детей и молодёжи · концерты · цифровые продукты · аренда залов · магазины<br>
+<b>Вспомогательные:</b> хранение и реставрация · оцифровка · перевозка экспонатов · спонсоры<br>
+<b>Управление:</b> стратегия на 15–30 лет · <u>планирование цифровизации</u><br>
+<b>Ценность:</b> встреча с подлинником · знания · доступ из любого города · событие</div>
+
+<div style="grid-column:4/7;font-size:10.8px;line-height:1.25"><span class="size">20 × 16 см</span><h4><b>2</b>Потери (8 видов)</h4>
+<ul><li><b>Перепроизводство:</b> 7 млн бесплатных онлайн-посещений</li><li><b>Запасы:</b> контент без дохода, закрытые залы</li><li><b>Ожидание:</b> простой залов, магазинов, 700 сотрудников</li><li><b>Избыточная обработка:</b> двойник дублирует выставку</li><li><b>Переделка:</b> платный билет — аудитория ушла</li><li><b>Транспортировка:</b> привоз шедевров, от 1 млн евро</li><li><b>Движения:</b> контент на разных сайтах</li><li><b>Потенциал:</b> аудитория не становится клиентом</li></ul></div>
+
+<div style="grid-column:7/9"><span class="size">13 × 16 см</span><h4><b>3</b>Вопросы</h4>
+<ul><li>Сколько стоят цифровые продукты?</li><li>Какой была цена онлайн-билета и насколько упала аудитория?</li><li>Кто эти 7 млн?</li><li>Сколько из них пришли в музей?</li><li>По каким показателям оценивают Владимира?</li></ul></div>
+
+<div class="prob" style="grid-column:9/13"><span class="size">27 × 16 см · жёлтым</span><h4><b>4</b>Ключевая проблема</h4>
+<p>Цифровые продукты собрали более 7 млн онлайн-посетителей за 4 месяца (офлайн максимум 1,5 млн в год), но не приносят дохода: при минимальной цене билета аудитория резко падает.</p>
+Внебюджетные доходы за 2020 год: −3,5 раза.<br><span class="sub">Симптом — падение доходов. Проблема — разрыв «аудитория есть, дохода нет». Причины и решения в формулировке нет.</span></div>
+
+<div style="grid-column:1/5"><span class="size">27 × 18 см</span><h4><b>5</b>5 почему</h4>
+<div class="why5"><div>1. Онлайн-посетители не платят</div><div>2. Продукт выглядит бесплатной заменой экскурсии</div><div>3. Его делали для доступа на время закрытия залов, а не под клиента</div><div>4. Проекты запускали под технологию, успех мерили наградами</div><div>5. Нет процесса планирования: продукт не связан с сегментом, доходом и стратегией</div></div>
+<div class="root">Коренная причина: нет процесса планирования цифровых продуктов «сегмент → ценность → доход → показатель»</div></div>
+
+<div style="grid-column:5/13"><span class="size">53 × 18 см</span><h4><b>6</b>Диаграмма Исикавы</h4><svg viewBox="0 0 560 190" style="display:block;width:100%;height:calc(100% - 22px)" role="img" aria-label="Диаграмма Исикавы: шесть ветвей и проблема в голове">
+<g stroke="#14171d" stroke-width="2" fill="none"><line x1="10" y1="95" x2="430" y2="95"/><line x1="70" y1="20" x2="130" y2="95"/><line x1="200" y1="20" x2="260" y2="95"/><line x1="330" y1="20" x2="390" y2="95"/><line x1="70" y1="170" x2="130" y2="95"/><line x1="200" y1="170" x2="260" y2="95"/><line x1="330" y1="170" x2="390" y2="95"/></g>
+<rect x="430" y="68" width="126" height="54" rx="6" fill="#14171d"/><text x="493" y="88" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">7 млн онлайн,</text><text x="493" y="101" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">но нет дохода</text>
+<g font-size="10.5" font-weight="700" fill="#1e3a8a"><text x="10" y="14">Измерение</text><text x="140" y="14">Технология</text><text x="270" y="14">Оборудование</text><text x="10" y="186">Материалы</text><text x="140" y="186">Персонал</text><text x="270" y="186">Среда</text></g>
+<g font-size="8.6" fill="#353a45">
+<text x="8" y="30">успех = награды и</text><text x="8" y="40">посещения, не доход</text><text x="8" y="54">нет данных, кто 7 млн</text>
+<text x="138" y="30">проекты без единого</text><text x="138" y="40">процесса</text><text x="138" y="54">копия офлайн-выставки</text><text x="138" y="66">одна цена для всех</text>
+<text x="268" y="30">технологии живут 2–3 г.</text><text x="268" y="42">контент на разных сайтах</text>
+<text x="8" y="150">то же бесплатно в сети</text><text x="8" y="162">права на изображения</text><text x="8" y="172">не дают дохода</text>
+<text x="138" y="140">разные цели: миссия,</text><text x="138" y="150">доход, технологии</text><text x="138" y="164">оплата труда 55% расх.</text>
+<text x="268" y="140">пандемия, спонсоры −90%</text><text x="268" y="152">государство платит только</text><text x="268" y="162">зарплату и содержание</text><text x="268" y="174">54% не вовлечены</text>
+</g></svg></div>
+
+<div style="grid-column:1/7"><span class="size">40 × 17 см</span><h4><b>7</b>Мероприятия и матрица «простота / эффект»</h4>
+<div class="mx2">
+<div class="q1"><b>Сложно · высокий эффект</b><br>Платные продукты с отдельной ценностью · «Друзья музея онлайн» · услуги для организаций</div>
+<div class="q2"><b>Легко · высокий эффект — первыми</b><br>Регламент и карточка продукта · данные об аудитории · показатели по доходу · билет в музей после онлайн-тура</div>
+<div class="q3"><b>Сложно · низкий эффект</b><br>Музей в видеоигре</div>
+<div class="q4"><b>Легко · низкий эффект</b><br>Онлайн-магазин · короткие видео</div>
+</div>
+<span class="sub">Оси подписать: вверх — эффект, вправо — простота. Зелёный квадрант обвести.</span></div>
+
+<div style="grid-column:7/13"><span class="size">40 × 17 см</span><h4><b>8</b>Процесс цифровизации и график</h4>
+<div class="flowm"><div>Сегмент</div><div>Ценность</div><div>Модель дохода</div><div>Пилот</div><div>Замер</div><div>Решение</div></div>
+<div class="gt"><div></div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><div>Аудит продуктов и затрат</div><i style="background:#1e3a8a"></i><i style="background:#1e3a8a"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><div>Данные об аудитории</div><i style="background:#1e3a8a"></i><i style="background:#1e3a8a"></i><i style="background:#1e3a8a"></i><i style="background:#1e3a8a"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><div>Регламент и карточка продукта</div><i style="background:transparent"></i><i style="background:#1e3a8a"></i><i style="background:#1e3a8a"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><div>Пилоты: экскурсии, «друзья», онлайн→музей</div><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:#3b6fd8"></i><i style="background:#3b6fd8"></i><i style="background:#3b6fd8"></i><i style="background:#3b6fd8"></i><i style="background:#3b6fd8"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><div>Замер и решение</div><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:#1f9d63"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><div>Расширение успешных</div><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:#1f9d63"></i><i style="background:#1f9d63"></i><i style="background:#1f9d63"></i><i style="background:#1f9d63"></i><i style="background:#1f9d63"></i><div>Пересмотр портфеля</div><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:transparent"></i><i style="background:#e0702a"></i></div>
+<span class="sub">Месяцы 1–12. Под графиком одной строкой: «15–30 лет — миссия · 2–3 года — портфель продуктов · до года — пилоты».</span></div>
+
+<div class="foot"><b>Вывод:</b> первый шаг — не новый продукт, а процесс планирования: карточка продукта, данные об аудитории, пилоты с замером.<span class="sub" style="margin-left:auto;white-space:nowrap">Декларация: подготовлено с помощью ИИ (Claude)</span></div>
+</div></div>
+<p class="note">Схема в масштабе листа А1. На узком экране прокручивается вбок.</p>
+<p style="margin-top:14px"><a href="reshenie.html"><b>← Вернуться к полному решению</b></a></p>
+</section>
+
+<section class="sheet"><div class="cols2">
+<div><h2>Размеры и разметка</h2>
+<table><thead><tr><th>Блок</th><th>Ширина × высота</th><th>Где</th></tr></thead><tbody>
+<tr><td>Заголовок</td><td>80 × 5 см</td><td>верхняя полоса</td></tr>
+<tr><td>1. Процессы и ценность</td><td>20 × 16 см</td><td>ряд 1, слева</td></tr>
+<tr><td>2. Потери</td><td>20 × 16 см</td><td>ряд 1</td></tr>
+<tr><td>3. Вопросы</td><td>13 × 16 см</td><td>ряд 1</td></tr>
+<tr><td>4. Проблема</td><td>27 × 16 см</td><td>ряд 1, справа</td></tr>
+<tr><td>5. «5 почему»</td><td>27 × 18 см</td><td>ряд 2, слева</td></tr>
+<tr><td>6. Исикава</td><td>53 × 18 см</td><td>ряд 2, справа</td></tr>
+<tr><td>7. Мероприятия и матрица</td><td>40 × 17 см</td><td>ряд 3, слева</td></tr>
+<tr><td>8. Процесс и график</td><td>40 × 17 см</td><td>ряд 3, справа</td></tr>
+<tr><td>Вывод и декларация</td><td>80 × 3,5 см</td><td>нижняя полоса</td></tr>
+</tbody></table>
+<p class="note">Поля листа по 2 см. Если лист А2 (59 × 42 см), все размеры умножить на 0,7 и убрать из блока 2 пояснения после двоеточий.</p></div>
+<div><h2>Как рисовать</h2>
+<ul>
+<li><b>Порядок.</b> Сначала карандашом разметить сетку по таблице, потом заголовки блоков, потом текст.</li>
+<li><b>Размер букв.</b> Заголовки блоков 2 см, текст не меньше 0,8 см, проблема и коренная причина 1,2 см.</li>
+<li><b>Три цвета.</b> Чёрный — текст; один яркий (зелёный или синий) — заголовки, номера и рамки; жёлтый маркер — только проблема и коренная причина.</li>
+<li><b>Что должно бросаться в глаза.</b> Блок 4 (проблема), плашка коренной причины в блоке 5 и зелёный квадрант матрицы: по ним преподаватель за десять секунд видит логику.</li>
+<li><b>Исикава.</b> Хребет и шесть костей линейкой, на каждой кости две–три причины; главные причины подчеркнуть.</li>
+<li><b>График.</b> Полосы закрашивать: подготовка одним цветом, пилоты другим, расширение третьим.</li>
+<li><b>Стрелка связи.</b> От коренной причины (блок 5) провести стрелку к зелёному квадранту (блок 7): видно, что мероприятия отвечают на причину.</li>
+<li><b>На пятерых.</b> Один размечает и пишет заголовки; двое пишут блоки 1–4; один рисует Исикаву; один — матрицу и график.</li>
+</ul></div>
+</div></section>
+</div></body></html>

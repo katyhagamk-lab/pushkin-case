@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс «Пушкинский музей» — решение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14171d; --body:#353a45; --mute:#6b7280; --faint:#9aa1ad; --line:#e2e5ea; --panel:#f4f5f7; --paper:#fff; --bg:#eceef2;
+  --va:#1f9d63; --va2:#e2f3ea; --sva:#3b6fd8; --sva2:#e5ecfb; --nva:#e0702a; --nva2:#fcebdc; --free:#c9ced6;
+  --acc:#1e3a8a; --acc2:#e8edf9; --warn:#b45309;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--body);font:15px/1.5 'Onest','Helvetica Neue',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{min-height:100vh}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);font-size:14px;line-height:1.2}
+.brand span{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--body);font-size:14px;padding:6px 12px;border-radius:8px}
+.tabs a:hover{background:var(--panel)}
+.tabs a.on{background:var(--ink);color:#fff}
+.tabs a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 64px}
+.sheet{background:var(--paper);border-radius:14px;padding:32px 36px;box-shadow:0 1px 2px rgba(20,23,29,.06);margin-bottom:22px}
+h1{font-size:34px;line-height:1.12;color:var(--ink);letter-spacing:-.015em;font-weight:700;max-width:900px}
+h2{font-size:22px;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px;font-weight:700}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;margin-right:10px;vertical-align:3px}
+h3{font-size:16px;color:var(--ink);margin:18px 0 8px;font-weight:600}
+p{margin:0 0 10px;max-width:78ch}
+.lead{font-size:17px;color:var(--body);max-width:72ch;margin-top:12px}
+.sub{color:var(--mute);font-size:14px}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px;max-width:100ch}
+.num{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink);background:var(--panel);padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:bottom}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+tr.tot td{font-weight:700;color:var(--ink);background:#fafbfc}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:20px;white-space:nowrap;letter-spacing:.02em}
+.tag.VA{background:var(--va2);color:#11704a}
+.tag.SVA{background:var(--sva2);color:#2552b0}
+.tag.NVA{background:var(--nva2);color:#a24a14}
+.tag.FREE{background:#eef0f3;color:#5b6270}
+.w{display:inline-block;font-size:12px;color:var(--body);background:var(--panel);border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--body);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v s{color:var(--faint);text-decoration:none;font-weight:500}
+.kpi .d{font-size:13px;color:#11704a;margin-top:2px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:var(--panel);border-radius:12px;padding:16px 18px}
+.thumb{width:150px;border-radius:6px;display:block}
+.svgbox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.svgbox svg{display:block;width:100%;height:auto;min-width:880px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .08s}
+#tip b{display:block;font-size:13px}
+[data-tip]{cursor:default}
+.foot{font-size:12.5px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.sheet{padding:22px 18px}h1{font-size:26px}}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2>*{min-width:0}
+@media (max-width:700px){
+ .wrap{padding:12px 10px 40px}.sheet{padding:18px 14px;border-radius:10px}
+ .top{position:static}.top .in{padding:8px 12px;gap:8px}.tabs a{padding:5px 8px;font-size:13px}
+ h1{font-size:23px}h2{font-size:19px}.lead{font-size:15.5px}
+ .grid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .thumb{width:96px}.svgbox svg{min-width:760px}
+ .sheet:has(.lanes){overflow-x:auto}.lanes{min-width:760px}
+ .syms{grid-template-columns:1fr!important}.req a{font-size:14px}
+ .hero-row{grid-template-columns:1fr}
+}
+@media print{
+  html{background:#fff;font-size:12px}
+  .top{display:none}
+  .wrap{padding:0;max-width:none}
+  .sheet{box-shadow:none;border-radius:0;padding:0 0 10mm;margin:0;break-inside:auto}
+  .pb{break-before:page}
+  .svgbox{border:none;overflow:visible}
+  .svgbox svg{width:100%;height:auto}
+}
+
+@page{size:A4 portrait;margin:10mm}
+
+.req{display:grid;gap:8px;margin-top:18px;max-width:900px}
+.req a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:10px;padding:10px 14px;font-weight:600}
+.req a:hover{background:var(--acc2)}
+.req b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;flex:none}
+table.card td.k{width:120px;font-weight:600;color:var(--ink)}
+ul.m{padding-left:18px;display:grid;gap:6px;max-width:90ch}
+.steps .thumb{width:110px}.steps td{font-size:13.5px}
+
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.cols2,.cols3{grid-template-columns:1fr}}
+ul{padding-left:18px} li{margin-bottom:5px}
+.box{background:var(--panel);border-radius:10px;padding:14px 16px}
+.box h3{margin-top:0}
+.key{border-left:5px solid var(--acc);background:var(--acc2);padding:16px 20px;border-radius:10px;font-size:18px;line-height:1.4;color:var(--ink);max-width:95ch}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);white-space:nowrap}
+.pill.f{background:var(--va2);color:#0f6b41} .pill.a{background:var(--nva2);color:#9a4a12}
+.why{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;margin-top:10px}
+.why .q{grid-column:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700}
+.why .a{grid-column:2;padding:8px 0 16px;border-bottom:1px solid var(--line)}
+.why .a b{color:var(--ink)}
+.root{background:var(--ink);color:#fff;border-radius:12px;padding:16px 20px;margin-top:14px;font-size:17px;max-width:95ch}
+.fish{margin-top:12px}
+.fish .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fish .b{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}
+.fish .b h4{font-size:14px;color:#fff;background:var(--acc);display:inline-block;padding:2px 10px;border-radius:6px;margin-bottom:6px}
+.fish .b ul{font-size:13.5px}
+.spine{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;margin:10px 0}
+.spine i{display:block;height:5px;background:var(--ink);border-radius:3px}
+.spine div{background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+@media (max-width:900px){.fish .row{grid-template-columns:1fr}.spine{grid-template-columns:1fr}}
+.mx{display:grid;grid-template-columns:34px repeat(2,minmax(0,1fr));grid-template-rows:auto auto 30px;gap:10px;margin-top:10px}
+.mx .ax{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12.5px;color:var(--mute);grid-row:1/3}
+.mx .cell{border-radius:10px;padding:12px 14px;min-height:150px}
+.mx .cell h4{font-size:13.5px;margin-bottom:6px;color:var(--ink)}
+.mx .c1{background:var(--va2)} .mx .c2{background:var(--sva2)} .mx .c3{background:var(--panel)} .mx .c4{background:var(--nva2)}
+.mx .bx{grid-column:2/4;text-align:center;font-size:12.5px;color:var(--mute)}
+.gantt{display:grid;grid-template-columns:minmax(220px,2.2fr) repeat(12,minmax(0,1fr));gap:3px 2px;font-size:13px;margin-top:10px;min-width:820px}
+.gantt .h{font-weight:600;color:var(--ink);text-align:center;font-size:12px;background:var(--panel);padding:4px 0;border-radius:4px}
+.gantt .t{padding:5px 8px 5px 0}
+.gantt .bar{border-radius:5px;height:22px;align-self:center}
+.g1{background:#1e3a8a}.g2{background:#3b6fd8}.g3{background:#1f9d63}.g4{background:#e0702a}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:10px}
+.flow div{flex:1 1 150px;background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13.5px;position:relative}
+.flow div b{display:block;color:var(--ink);margin-bottom:3px}
+.sign{border-top:2px solid var(--ink);margin-top:8px;padding-top:14px;font-size:15px;color:var(--ink)}
+.scroll{overflow-x:auto}
+section{scroll-margin-top:72px}
+</style><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><div class="in"><div class="brand">Кейс «Пушкинский музей»<span>Семинар 3. Анализ коренных причин</span></div>
+<nav class="tabs" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="https://katyhagamk-lab.github.io/pushkin-3d/">Решение в 3D</a><a href="segmenty.html">Кому, что и когда</a><a href="reshenie.html" class="on">Все 8 пунктов</a><a href="plakat.html">Плакат</a></nav></div></div>
+<div class="wrap">
+
+<section class="sheet">
+<h1>Процесс планирования цифровизации Пушкинского музея</h1>
+<p class="lead">Решение по восьми пунктам задания. Основа: текст кейса «Пушкинский музей: в ожидании завтрашнего дня» (Морозова, Демин) и инструменты курса: классификация процессов и 8 видов потерь (лекция 3), правила формулировки проблемы (лекция 2), «5 почему», диаграмма Исикавы, матрица «простота / эффект» и график Ганта (семинар 3).</p>
+<p class="sub">Пометки в тексте: <span class="pill f">факт кейса</span> — взято прямо из кейса, <span class="pill a">вывод команды</span> — наше рассуждение, которого в кейсе нет.</p>
+<p style="margin-top:12px">Перейти к пункту: <a href="#p1" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">1</a> <a href="#p2" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">2</a> <a href="#p3" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">3</a> <a href="#p4" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">4</a> <a href="#p5" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">5</a> <a href="#p6" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">6</a> <a href="#p7" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">7</a> <a href="#p8" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">8</a> <a href="#p9" style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;text-decoration:none;font-weight:600">9</a></p>
+<div class="cols3" style="margin-top:14px">
+<div class="box"><h3>Проблема</h3><p>Цифровые продукты собрали более 7 млн онлайн-посетителей за четыре месяца, но не приносят музею дохода.</p></div>
+<div class="box"><h3>Коренная причина</h3><p>Нет процесса планирования, который связывает каждый цифровой продукт с сегментом аудитории, моделью дохода и долгой стратегией музея.</p></div>
+<div class="box"><h3>Решение</h3><p>Продуктовый цикл планирования: сегмент, ценность, модель дохода, пилот, замер, решение. Первые пилоты за 3–6 месяцев.</p></div>
+</div>
+</section>
+
+<section class="sheet" id="p1">
+<h2><span class="n">1</span>Ключевые процессы музея и ценность для клиента</h2>
+<p>Процессы разделены по классификации из лекции 3: производственные (основные и вспомогательные) и процессы управления.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:17%">Класс</th><th style="width:38%">Процесс</th><th>Что получает клиент</th></tr></thead>
+<tbody>
+<tr><td rowspan="8"><b>Основные</b><br><span class="sub">дают продукт внешнему клиенту</span></td><td>Постоянная экспозиция и временные выставки</td><td>Встреча с подлинником, сильное впечатление</td></tr>
+<tr><td>Экскурсии: в залах, виртуальные, с очками дополненной реальности</td><td>Объяснение и контекст, индивидуальный подход, нет языкового барьера</td></tr>
+<tr><td>Просветительские программы: «Пушкинский.Youth», «Мусейон», «Беседы об искусстве», Клуб юных искусствоведов</td><td>Обучение и развитие детей и молодёжи (около 3 тыс. детей, до 15% внебюджетных доходов)</td></tr>
+<tr><td>Концерты и культурные события</td><td>Событие, на которое хочется прийти (билеты раскупались заранее)</td></tr>
+<tr><td>Цифровые продукты: виртуальный музей, цифровые двойники выставок, онлайн-лекции</td><td>Доступ к коллекции из любого региона и страны</td></tr>
+<tr><td>Аренда залов и корпоративные мероприятия</td><td>Престижная площадка для события (фестиваль «Черешневый лес»)</td></tr>
+<tr><td>Доступ исследователей к экспонатам</td><td>Материал для научной работы</td></tr>
+<tr><td>Музейные магазины</td><td>Сувенир и память о посещении (5–7% дохода)</td></tr>
+<tr><td rowspan="4"><b>Вспомогательные</b><br><span class="sub">обеспечивают основные</span></td><td>Хранение, учёт и реставрация коллекции</td><td rowspan="4" class="sub">Клиент этого не видит и напрямую за это не платит, но без этого основные процессы невозможны</td></tr>
+<tr><td>Оцифровка, 3D-сканирование, ИТ-инфраструктура</td></tr>
+<tr><td>Перевозка и страхование привозных экспонатов (выставка стоит не менее 1 млн евро)</td></tr>
+<tr><td>Привлечение спонсоров, друзей и партнёров музея</td></tr>
+<tr><td rowspan="3"><b>Управление и оптимизация</b></td><td>Стратегическое планирование развития музея (горизонт 15–30 лет)</td><td rowspan="3" class="sub">Задают направление и правила для остальных процессов</td></tr>
+<tr><td><b>Планирование цифровизации</b> (зона Владимира, должность введена в 2013 году)</td></tr>
+<tr><td>Финансовое планирование, планирование выставок (система 2016 года)</td></tr>
+</tbody></table></div>
+<h3>Ценность по группам клиентов</h3>
+<div class="cols3">
+<div class="box"><b>Вовлечённые посетители (27%)</b><p>Новые выставки и события, глубина. Барьер: «дорого», «на целый день».</p></div>
+<div class="box"><b>Семьи с детьми и молодёжь</b><p>Интересно ребёнку, понятно и не скучно. В кейсе: после виртуальной экскурсии настоящий Ван Гог произвёл впечатление на мальчика.</p></div>
+<div class="box"><b>Онлайн-аудитория из регионов и из-за рубежа</b><p>Доступ туда, куда физически не доехать.</p></div>
+<div class="box"><b>Невовлечённые (54%)</b><p>Повод прийти впервые. Барьеры: «скучно / зачем?», «нет привычки», «могу и без музея».</p></div>
+<div class="box"><b>Исследователи</b><p>Доступ к экспонатам без высокой платы за аренду.</p></div>
+<div class="box"><b>Спонсоры и корпоративные клиенты</b><p>Репутация и площадка; без них невозможны крупные выставки.</p></div>
+</div>
+<p class="note">Проценты сегментов и барьеры — из таблицы 3 кейса.</p>
+</section>
+
+<section class="sheet" id="p2">
+<h2><span class="n">2</span>Потери в процессах музея</h2>
+<p>Классификация по 8 видам потерь из лекции 3. Потеря — работа, которая тратит ресурсы, но не создаёт ценности для клиента.</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:19%">Вид потери</th><th style="width:22%">Процесс</th><th>В чём потеря</th><th style="width:13%">Источник</th></tr></thead>
+<tbody>
+<tr><td><b>Перепроизводство</b></td><td>Цифровые продукты</td><td>Полный цифровой доступ ко всем экспозициям создан «впрок» и раздаётся бесплатно: 7 млн онлайн-посещений не оплачены.</td><td><span class="pill f">факт кейса</span></td></tr>
+<tr><td><b>Излишние запасы</b></td><td>Оцифровка; экспозиция</td><td>Накопленный цифровой контент лежит без монетизации. Закрытые залы и депозитарии не работают на посетителя.</td><td><span class="pill f">факт кейса</span></td></tr>
+<tr><td><b>Ожидание</b></td><td>Выставки, события, магазины</td><td>В пандемию простаивают залы, магазины и 700 сотрудников. Крупная выставка ждёт, пока найдётся спонсор.</td><td><span class="pill f">факт кейса</span></td></tr>
+<tr><td><b>Избыточная обработка</b></td><td>Цифровые продукты</td><td>Цифровой двойник дублирует офлайн-выставку. Качество визуализации выше того, за что аудитория готова платить.</td><td><span class="pill a">вывод команды</span></td></tr>
+<tr><td><b>Переделка / брак</b></td><td>Продажа онлайн-билетов</td><td>Ввели минимальную цену — число онлайн-посетителей резко упало: продукт не попал в ожидания клиента.</td><td><span class="pill f">факт кейса</span></td></tr>
+<tr><td><b>Ненужная транспортировка</b></td><td>Временные выставки</td><td>Перевозка и страхование шедевров из других музеев — главная статья затрат выставки. Это незначимая работа: пока без неё нельзя, но цифровые двойники могут её сократить.</td><td><span class="pill f">факт кейса</span></td></tr>
+<tr><td><b>Лишние движения</b></td><td>Цифровые продукты</td><td>Контент разнесён по разным адресам (в кейсе виртуальные выставки лежат на двух разных сайтах). Пользователь ищет его сам.</td><td><span class="pill a">вывод команды</span></td></tr>
+<tr><td><b>Неиспользование потенциала</b></td><td>Планирование цифровизации</td><td>7 млн онлайн-посетителей не превращаются ни в покупателей, ни в гостей залов, ни в друзей музея. Опыт цифровой команды (награды 2018 года) не продаётся как услуга.</td><td><span class="pill a">вывод команды</span></td></tr>
+</tbody></table></div>
+<p class="note">Пандемия в списке потерь отсутствует намеренно: это внешнее событие, а не работа внутри процесса.</p>
+</section>
+
+<section class="sheet" id="p3">
+<h2><span class="n">3</span>Уточняющие вопросы по кейсу</h2>
+<p>Спрашиваем только то, чего в тексте нет и от чего зависит решение.</p>
+<div class="cols2">
+<div class="box"><h3>Про деньги</h3><ul>
+<li>Сколько стоит создать и поддерживать цифровые продукты и из какого источника это оплачивается?</li>
+<li>Какой была цена онлайн-билета и во сколько раз упала аудитория после её введения?</li>
+<li>Какова структура внебюджетных доходов до пандемии в рублях: билеты, образование, магазины, аренда, спонсоры?</li>
+<li>Есть ли у государственного музея ограничения на цены и виды платных услуг?</li></ul></div>
+<div class="box"><h3>Про аудиторию</h3><ul>
+<li>7 млн — это уникальные люди или просмотры? Из каких регионов и стран, какого возраста?</li>
+<li>Какая доля онлайн-посетителей потом пришла в музей или что-то купила?</li>
+<li>Собирает ли музей контакты онлайн-посетителей, есть ли единая база?</li></ul></div>
+<div class="box"><h3>Про управление</h3><ul>
+<li>По каким показателям оценивают работу Владимира: аудитория, доход, награды?</li>
+<li>Как сейчас принимается решение о запуске цифрового проекта и на какой срок он планируется?</li>
+<li>Какой бюджет и состав команды у цифрового блока?</li></ul></div>
+<div class="box"><h3>Про ограничения</h3><ul>
+<li>Когда главное здание закроют на реконструкцию и сколько площадей останется?</li>
+<li>Есть ли у музея права на коммерческое использование изображений экспонатов?</li>
+<li>Чего ждут директор (миссия) и финансовый директор (доход): как они определяют успех?</li></ul></div>
+</div>
+</section>
+
+<section class="sheet" id="p4">
+<h2><span class="n">4</span>Ключевая проблема, стоящая перед Владимиром</h2>
+<div class="key">Цифровые продукты Пушкинского музея за апрель–июль 2020 года собрали более 7 млн онлайн-посетителей при максимуме 1,5 млн офлайн-посетителей в год, но не приносят дохода: даже при минимальной цене онлайн-билета аудитория резко сокращается. Внебюджетные доходы музея за 2020 год упали в 3,5 раза.</div>
+<p style="margin-top:12px"><b>Как должно быть:</b> цифровое направление окупает себя и даёт заметную долю внебюджетных доходов, на которые музей обязан сам финансировать все проекты.</p>
+<div class="cols2" style="margin-top:8px">
+<div><h3>Проверка по правилам лекции 2</h3>
+<table><tbody>
+<tr><td><b>Симптом</b></td><td>Внебюджетные доходы упали в 3,5 раза, финансовый директор говорит, что музей превращается в благотворительную организацию.</td></tr>
+<tr><td><b>Проблема</b></td><td>Разрыв между аудиторией цифровых продуктов (в несколько раз больше офлайн) и их вкладом в доход (близок к нулю).</td></tr>
+<tr><td><b>Не решение</b></td><td>В формулировке нет слов «ввести подписку» или «построить новую бизнес-модель».</td></tr>
+<tr><td><b>Не причина</b></td><td>В формулировке нет «из-за пандемии» и «потому что нет стратегии».</td></tr>
+</tbody></table></div>
+<div><h3>Описание по 5W1H</h3>
+<table><tbody>
+<tr><td><b>Что</b></td><td>Цифровые продукты не приносят дохода при аудитории более 7 млн</td></tr>
+<tr><td><b>Где</b></td><td>Цифровое направление музея: виртуальный музей, онлайн-лекции, виртуальные туры</td></tr>
+<tr><td><b>Когда</b></td><td>Апрель–июль 2020 года, локдаун</td></tr>
+<tr><td><b>Кого касается</b></td><td>Владимира как заместителя директора по цифровому развитию; финансового директора; 700 сотрудников</td></tr>
+<tr><td><b>Почему важно</b></td><td>Государство оплачивает только зарплату, коммунальные услуги и сохранность коллекции</td></tr>
+<tr><td><b>Сколько</b></td><td>Внебюджетные доходы −3,5 раза; спонсорство −90%; магазины (5–7% дохода) закрыты</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="sheet" id="p5">
+<h2><span class="n">5</span>«5 почему»</h2>
+<p>Идём от проблемы из пункта 4. У каждого ответа указано, на что он опирается.</p>
+<div class="why">
+<div class="q">1</div><div class="a"><b>Почему цифровые продукты не приносят дохода?</b><br>Потому что онлайн-посетители не платят: при минимальной цене билета их число резко падает. <span class="pill f">факт кейса</span></div>
+<div class="q">2</div><div class="a"><b>Почему они не готовы платить?</b><br>Потому что онлайн-продукт воспринимается как бесплатная замена обычной экскурсии: то же самое можно найти «в интернете, бесплатно». Отдельной ценности, за которую стоит платить, в нём нет. <span class="pill f">факт кейса</span> <span class="sub">(мысли Владимира в начале кейса; «виртуальные экскурсии кажутся лишь временной заменой»)</span></div>
+<div class="q">3</div><div class="a"><b>Почему у цифрового продукта нет отдельной платной ценности?</b><br>Потому что его создавали, чтобы открыть доступ к экспозиции на время закрытия залов из-за реконструкции, а не под потребность конкретной группы клиентов. <span class="pill f">факт кейса</span></div>
+<div class="q">4</div><div class="a"><b>Почему продукты создавали без расчёта на группу клиентов и доход?</b><br>Потому что цифровизация шла отдельными проектами под технологию или событие (тур 2011 года, система планирования выставок 2016 года, двойник выставки 2020 года), а успех измерялся наградами и числом посещений. Цели по доходу и целевой аудитории у проектов не было. <span class="pill a">вывод команды</span></div>
+<div class="q">5</div><div class="a" style="border-bottom:0"><b>Почему у проектов нет таких целей?</b><br>Потому что в музее нет процесса планирования цифровизации, который связывал бы каждый продукт с сегментом аудитории, моделью дохода и долгой стратегией: стратегия смотрит на 15–30 лет, а технологии живут 2–3 года. <span class="pill a">вывод команды</span></div>
+</div>
+<div class="root"><b>Коренная причина.</b> Отсутствует регулярный процесс планирования цифровых продуктов по цепочке «сегмент → ценность → модель дохода → показатель → пересмотр», встроенный в долгосрочную стратегию музея.</div>
+<div class="cols2" style="margin-top:14px">
+<div class="box"><h3>Проверка «поэтому» снизу вверх</h3><p>Нет процесса планирования → поэтому у проектов нет целей по аудитории и доходу → поэтому продукты повторяют офлайн, а не решают задачу клиента → поэтому за них не готовы платить → поэтому 7 млн посетителей не дают дохода.</p></div>
+<div class="box"><h3>Проверка по требованиям семинара</h3><ul>
+<li>Причина в зоне влияния Владимира: планирование цифровизации — его процесс.</li>
+<li>Это не «пандемия» и не «нет денег»: пандемия лишь показала проблему.</li>
+<li>Если причину устранить, новый бесплатный продукт «впрок» без модели дохода появиться не сможет.</li></ul></div>
+</div>
+</section>
+
+<section class="sheet" id="p6">
+<h2><span class="n">6</span>Диаграмма Исикавы</h2>
+<p>Шесть ветвей из презентации семинара. В голове — проблема из пункта 4. Жирным выделены причины, которые ведут к коренной.</p>
+<div class="fish">
+<div class="row">
+<div class="b"><h4>Измерение</h4><ul><li><b>Успех цифровых проектов меряют наградами и числом посещений, а не доходом</b></li><li>Неизвестно, кто эти 7 млн и сколько из них пришли в музей</li><li>Затраты и окупаемость цифровых проектов в кейсе не посчитаны</li></ul></div>
+<div class="b"><h4>Технология (методы)</h4><ul><li><b>Планирование отдельными проектами, без единого процесса</b></li><li>Цифровой продукт копирует офлайн-выставку и воспринимается как замена</li><li>Одна цена для всех или бесплатно, без уровней доступа</li><li>Нет связки «онлайн → визит в музей»</li></ul></div>
+<div class="b"><h4>Оборудование (платформы)</h4><ul><li>Технологии устаревают за 2–3 года</li><li>Контент разнесён по разным сайтам</li><li>Зависимость от внешнего разработчика технологии</li></ul></div>
+</div>
+<div class="spine"><i></i><div>Цифровые продукты: более 7 млн онлайн-посетителей, но нет дохода</div></div>
+<div class="row">
+<div class="b"><h4>Материалы (контент)</h4><ul><li>Тот же контент доступен в интернете бесплатно</li><li>Крупные выставки зависят от привозных экспонатов и спонсоров</li><li>Права на изображения не используются для заработка</li></ul></div>
+<div class="b"><h4>Персонал</h4><ul><li><b>Разные цели у руководителей: директор — миссия, финансовый директор — доход, Владимир — технологии</b></li><li>Команда сильна в технологиях; о компетенциях в продукте и продажах в кейсе не сказано</li><li>Оплата труда — 55% расходов, сократить нельзя</li></ul></div>
+<div class="b"><h4>Среда</h4><ul><li>Пандемия: залы закрыты, спонсорство −90%</li><li>Государство оплачивает только зарплату, коммунальные услуги и сохранность</li><li>Привычка аудитории к бесплатному контенту</li><li>54% аудитории не вовлечены: «дорого», «скучно», «нет привычки»</li></ul></div>
+</div>
+</div>
+<p class="note">Ветвь «Среда» объясняет, почему проблема проявилась именно в 2020 году, но на неё музей не влияет. Работать можно с ветвями «Измерение», «Технология» и «Персонал».</p>
+</section>
+
+<section class="sheet" id="p7">
+<h2><span class="n">7</span>Мероприятия по решению проблемы</h2>
+<p>Каждое мероприятие отвечает на причину из пунктов 5–6. Идеи собраны мозговым штурмом и разложены по матрице «простота / эффект».</p>
+<div class="scroll"><table>
+<thead><tr><th style="width:4%">№</th><th style="width:36%">Мероприятие</th><th>На какую причину отвечает</th><th style="width:20%">Откуда идея</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Регламент планирования цифровых продуктов</b>: карточка продукта (сегмент, ценность, модель дохода, показатель, срок пересмотра) и разбор портфеля раз в квартал</td><td>Коренная причина: нет процесса планирования</td><td>«5 почему»</td></tr>
+<tr><td>2</td><td><b>Данные об онлайн-аудитории</b>: регистрация, сбор контактов, единая база посетителей</td><td>Неизвестно, кто эти 7 млн</td><td>Ветвь «Измерение»</td></tr>
+<tr><td>3</td><td><b>Показатели для цифрового блока</b>: доход, доля платящих, переход из онлайн в офлайн — вместо числа посещений и наград</td><td>Успех меряют не доходом; разные цели руководителей</td><td>Ветви «Измерение», «Персонал»</td></tr>
+<tr><td>4</td><td><b>Уровни доступа</b>: базовый виртуальный музей бесплатно (миссия), платно — продукты с отдельной ценностью: живые онлайн-экскурсии с гидом для школ и регионов, онлайн-курсы «Пушкинский.Youth»</td><td>Продукт копирует офлайн; одна цена для всех</td><td>Таблица 2: занятия музея Лос-Анджелеса в Zoom</td></tr>
+<tr><td>5</td><td><b>«Друзья музея онлайн»</b>: подписка и небольшие пожертвования от онлайн-аудитории</td><td>Аудитория не превращается в доход</td><td>Таблица 1: пожертвования 6,7% дохода против 44,65% у Метрополитен-музея</td></tr>
+<tr><td>6</td><td><b>Связка «онлайн → музей»</b>: после виртуального тура — билет в залы со скидкой</td><td>Нет перехода из онлайн в офлайн</td><td>Случай с Ван Гогом из кейса</td></tr>
+<tr><td>7</td><td><b>Услуги для организаций</b>: виртуальные корпоративные события, продажа опыта создания цифровых двойников другим музеям</td><td>Опыт команды не продаётся</td><td>Награды 2018 года, система планирования выставок</td></tr>
+<tr><td>8</td><td>Онлайн-магазин и платное использование изображений экспонатов</td><td>Права на изображения не приносят дохода</td><td>Таблица 2: Рейксмюсеум</td></tr>
+<tr><td>9</td><td>Короткие видео в соцсетях как способ привести молодёжь</td><td>54% невовлечённых, «скучно»</td><td>Кейс: музеи в TikTok</td></tr>
+<tr><td>10</td><td>Цифровой двойник музея как место действия в видеоигре</td><td>Подростки не вовлечены</td><td>Таблица 2: Monterey Bay Aquarium</td></tr>
+</tbody></table></div>
+<h3>Матрица «простота / эффект»</h3>
+<div class="mx">
+<div class="ax">Эффект от решения: низкий → высокий</div>
+<div class="cell c2"><h4>Сложно, высокий эффект: планировать</h4><ul><li>4. Уровни доступа и платные продукты</li><li>5. «Друзья музея онлайн»</li><li>7. Услуги для организаций</li></ul></div>
+<div class="cell c1"><h4>Легко, высокий эффект: делать первыми</h4><ul><li>1. Регламент планирования и карточка продукта</li><li>2. Данные об онлайн-аудитории</li><li>3. Показатели для цифрового блока</li><li>6. Связка «онлайн → музей»</li></ul></div>
+<div class="cell c4"><h4>Сложно, низкий эффект: отложить</h4><ul><li>10. Музей в видеоигре</li></ul></div>
+<div class="cell c3"><h4>Легко, низкий эффект: по возможности</h4><ul><li>8. Онлайн-магазин и изображения</li><li>9. Короткие видео</li></ul></div>
+<div class="bx">Простота реализации: сложно → легко</div>
+</div>
+<p class="note">Оценки простоты и эффекта — экспертные: затрат и доходов по каждому мероприятию в кейсе нет, они уточняются после ответов на вопросы из пункта 3. В кейсе TikTok назван «переоценённым краткосрочным решением», поэтому короткие видео стоят в нижнем квадранте.</p>
+</section>
+
+<section class="sheet" id="p8">
+<h2><span class="n">8</span>Модель процесса цифровизации: последовательность и график</h2>
+<h3>Целевой процесс планирования цифрового продукта</h3>
+<div class="flow">
+<div><b>1. Сегмент</b>Для кого продукт и какой у этой группы барьер</div>
+<div><b>2. Ценность</b>Чем продукт отличается от бесплатного контента</div>
+<div><b>3. Модель дохода</b>Билет, подписка, пожертвование, договор с организацией</div>
+<div><b>4. Карточка и показатель</b>Что считаем успехом и к какому сроку</div>
+<div><b>5. Пилот</b>Малый запуск на 2–3 месяца</div>
+<div><b>6. Замер</b>Доля платящих, доход, переход в офлайн</div>
+<div><b>7. Решение</b>Расширить, доработать или закрыть</div>
+</div>
+<p class="note">Цикл повторяется для каждого продукта. Так короткая жизнь технологий (2–3 года) укладывается в долгую стратегию.</p>
+<h3>Три горизонта планирования</h3>
+<div class="cols3">
+<div class="box"><b>15–30 лет: миссия и роль музея</b><p>Знакомить публику с мировым искусством, формировать поколения зрителей. Не меняется от смены технологий.</p></div>
+<div class="box"><b>2–3 года: портфель цифровых продуктов</b><p>Набор продуктов по сегментам. Пересматривается, когда устаревает технология.</p></div>
+<div class="box"><b>До года: пилоты</b><p>Проверка гипотез малыми запусками с замером результата.</p></div>
+</div>
+<h3>График мероприятий на первый год</h3>
+<div class="scroll"><div class="gantt">
+<div class="h" style="text-align:left;padding-left:8px">Мероприятие · ответственный</div><div class="h">М1</div><div class="h">М2</div><div class="h">М3</div><div class="h">М4</div><div class="h">М5</div><div class="h">М6</div><div class="h">М7</div><div class="h">М8</div><div class="h">М9</div><div class="h">М10</div><div class="h">М11</div><div class="h">М12</div>
+<div class="t">Аудит цифровых продуктов и их затрат · Владимир, финансовый директор</div><div class="bar g1" style="grid-column:2/4"></div><div style="grid-column:4/14"></div><div class="t">Данные об онлайн-аудитории, единая база · цифровой блок</div><div class="bar g1" style="grid-column:2/6"></div><div style="grid-column:6/14"></div><div class="t">Регламент планирования и карточка продукта · Владимир</div><div class="bar g1" style="grid-column:3/5"></div><div style="grid-column:5/14"></div><div class="t">Показатели цифрового блока · директор, финансовый директор</div><div class="bar g1" style="grid-column:4/5"></div><div style="grid-column:5/14"></div><div class="t">Пилот: живые онлайн-экскурсии для школ и регионов · цифровой блок, экскурсионный отдел</div><div class="bar g2" style="grid-column:4/8"></div><div style="grid-column:8/14"></div><div class="t">Пилот: связка «онлайн → музей» · цифровой блок, касса</div><div class="bar g2" style="grid-column:5/7"></div><div style="grid-column:7/14"></div><div class="t">Пилот: «Друзья музея онлайн» · отдел развития</div><div class="bar g2" style="grid-column:5/9"></div><div style="grid-column:9/14"></div><div class="t">Замер пилотов и решение по каждому · Владимир</div><div class="bar g3" style="grid-column:8/9"></div><div style="grid-column:9/14"></div><div class="t">Расширение успешных пилотов · цифровой блок</div><div class="bar g3" style="grid-column:9/14"></div><div class="t">Предложения для организаций и других музеев · отдел развития</div><div class="bar g4" style="grid-column:9/14"></div><div class="t">Годовой пересмотр портфеля продуктов · дирекция</div><div class="bar g4" style="grid-column:13/14"></div>
+</div></div>
+<p class="note">Цвета: синий — подготовка, голубой — пилоты, зелёный — замер и расширение, оранжевый — следующий шаг. Каждая полоса после аудита опирается на предыдущую: пилоты не запускаются без карточки продукта, расширение — без замера.</p>
+<h3>По каким показателям проверяем результат</h3>
+<div class="scroll"><table>
+<thead><tr><th>Показатель</th><th>Сейчас</th><th>Цель</th></tr></thead>
+<tbody>
+<tr><td>Доля цифровых продуктов с карточкой (сегмент, модель дохода, показатель)</td><td>0</td><td>100% к концу 3-го месяца</td></tr>
+<tr><td>Доля онлайн-посетителей, о которых есть данные</td><td>нет данных</td><td>задаётся после аудита</td></tr>
+<tr><td>Доля платящих среди онлайн-аудитории пилота</td><td>нет данных</td><td>задаётся перед пилотом</td></tr>
+<tr><td>Доход цифрового направления, доля во внебюджетных доходах</td><td>близка к нулю</td><td>задаётся после аудита затрат</td></tr>
+<tr><td>Переход из онлайн в офлайн (использованные билеты со скидкой)</td><td>не измеряется</td><td>задаётся перед пилотом</td></tr>
+</tbody></table></div>
+<p class="note">Числовых целей по доходу мы не ставим: в кейсе нет ни цен, ни затрат, и любая цифра была бы выдумана. Цели задаются после ответов на вопросы из пункта 3.</p>
+</section>
+
+
+<section class="sheet" id="p9">
+<h2><span class="n">9</span>Сверх задания: стандарт и риски</h2>
+<p>В методе А3 после плана идут проверка и стандартизация (шаги 7–8). В задании кейса их нет; мы добавили их, чтобы решение не осталось разовым.</p>
+<div class="cols2">
+<div class="box"><h3>Стандарт: пять вопросов перед запуском любого цифрового продукта</h3>
+<ol style="padding-left:20px"><li>Для какой группы аудитории продукт и какой её барьер он снимает?</li><li>Чем он отличается от того, что эта группа уже получает бесплатно?</li><li>Как музей на нём зарабатывает: билет, подписка, пожертвование, договор?</li><li>По какому показателю и к какому сроку решаем, расширять продукт или закрывать?</li><li>Когда пересматриваем технологию, на которой он сделан?</li></ol>
+<p class="note">Продукт без ответа хотя бы на один вопрос не запускается. Это и есть карточка продукта из пункта 7.</p></div>
+<div class="box"><h3>Риски плана</h3>
+<table><thead><tr><th>Риск</th><th>Что делаем</th></tr></thead><tbody>
+<tr><td>Аудитория не станет платить и за новые продукты</td><td>Пилоты малые и короткие; решение принимается по замеру на 7-м месяце, до расширения</td></tr>
+<tr><td>Платные продукты противоречат миссии музея</td><td>Базовый виртуальный музей остаётся бесплатным; платной становится только добавленная ценность</td></tr>
+<tr><td>Технология устареет раньше, чем окупится</td><td>Портфель пересматривается раз в год, срок пересмотра записан в карточке продукта</td></tr>
+<tr><td>Руководители оценивают успех по-разному</td><td>Общие показатели цифрового блока согласуются на 3-м месяце</td></tr>
+<tr><td>Нет данных, чтобы отнести посетителя к группе</td><td>Сбор данных об аудитории идёт первым, с 1-го месяца</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sheet">
+<h2>Вывод</h2>
+<p>Пушкинский музей умеет делать сильные цифровые продукты, но не умеет на них зарабатывать. Причина не в пандемии и не в технологиях, а в том, что цифровые проекты запускались без ответа на три вопроса: для кого, за что клиент платит и как это связано со стратегией музея. Первый шаг Владимира — не новый продукт, а процесс планирования: карточка продукта, данные об аудитории, пилоты с замером. По графику он занимает три месяца и не требует новых технологий.</p>
+<div class="sign"><b>Декларация об использовании ИИ.</b> Решение кейса, тексты и код сайта подготовлены ИИ-ассистентом Claude (Anthropic) по тексту кейса и материалам курса «Операционный менеджмент и управление процессами» по просьбе команды. Команда материалы читала и отвечает за их содержание.</div>
+</section>
+</div></body></html>
